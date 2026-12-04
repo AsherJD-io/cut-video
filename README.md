@@ -39,7 +39,7 @@ Specifically, this skill is opinionated about four things most tools get wrong:
 ## Install
 
 ```bash
-git clone https://github.com/louisedesadeleer/cut-video.git ~/.claude/skills/cut-video
+git clone https://github.com/AsherJD-io/cut-video ~/.claude/skills/cut-video
 ```
 
 Restart Claude Code and `/cut-video` is available as a slash command.
@@ -73,6 +73,6 @@ When asked, pick one:
 
 ## What this skill doesn't do
 
-- It doesn't add zooms, layouts, b-roll, memes, captions, or motion graphics. Pair it with [clipify](https://github.com/louisedesadeleer/clipify) for short-form output, or your editor of choice for the rest.
+- It doesn't add zooms, layouts, b-roll, memes, captions, or motion graphics. Pair it with [clipify](https://github.com/AsherJD-io/clipify) for short-form output, or your editor of choice for the rest.
 
-Built by [@louisedesadeleer](https://github.com/louisedesadeleer). PRs welcome.
+Maintained and adapted for the codeRED ecosystem.
