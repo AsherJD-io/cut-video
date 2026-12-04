@@ -185,7 +185,7 @@ Self-shot intros/promos contain **whole-sentence retakes** separated by 5–60s 
 - **Reaction sounds.** Sighs, "ooh", "wow", gasps — all content.
 - **Single-word punchlines.** If a sentence ends with a one-word zinger after a beat, keep the beat.
 
-### 2f. STRICTNESS PASS — zero tolerance for repetitions (Louise, 2026-06-10: "get rid of ANY repetitions")
+### 2f. STRICTNESS PASS — zero tolerance for repetitions (operator, 2026-06-10: "get rid of ANY repetitions")
 After building the keep list, run a machine scan — do NOT trust your eyes on the transcript:
 1. **Scan the MFA words that fall INSIDE kept ranges** for (a) consecutive duplicate words, (b) duplicate bigrams ACROSS segment boundaries (a flubbed restart can straddle a cut — "…meet her. And we're [flub] / And we're going to…" survived a snap once), (c) duplicate sentence-openers in adjacent sentences ("So… So…" → cut the second).
 2. **Cut hedge flubs** even mid-stat: "I believe", opener "Like", "I guess". Keep rhetorical repetition (parallel structure) — that's intentional.
@@ -227,7 +227,7 @@ Cost on a 5-min video: ~10–15 windows × a few seconds of `small.en` each ≈ 
 
 ## Step 3 — Show the plan, render immediately
 
-**Do NOT wait for approval — print the summary and start the render in the same turn** (changed 2026-07-09: the approval gate cost Louise a wasted wait when she didn't notice the question; the render is non-destructive and cheap to redo, so render-first is strictly better). Print this summary, then go straight to Step 4:
+**Do NOT wait for approval — print the summary and start the render in the same turn** (changed 2026-07-09: the approval gate cost the operator a wasted wait when they didn't notice the question; the render is non-destructive and cheap to redo, so render-first is strictly better). Print this summary, then go straight to Step 4:
 
 ```
 Original duration: 7m 25s
@@ -250,9 +250,9 @@ Notable preserved long pauses: list timestamps + context (laughs, punchlines)
 
 Run the self-check yourself and fix violations before rendering — that's the quality gate now, not the user. Then render immediately. The user reviews the *result*; if a cut killed a laugh or an intentional pause, adjust the keep list and re-render (fast — trim/concat, not re-transcription).
 
-## Step 3.5 — Manual timeline editor (OPTIONAL — only when Louise asks for it)
+## Step 3.5 — Manual timeline editor (OPTIONAL — only when the operator asks for it)
 
-(Demoted from always-on 2026-07-02: Louise found the editor fiddly in practice and prefers the pipeline to just cut tighter automatically — the intra-take pause trimming in Step 2.5 came out of that. Generate the editor only if she asks to review/adjust by hand.)
+(Demoted from always-on 2026-07-02: the operator found the editor fiddly in practice and prefers the pipeline to just cut tighter automatically — the intra-take pause trimming in Step 2.5 came out of that. Generate the editor only if they ask to review/adjust by hand.)
 
 A timeline editor so she can trim silences and drop anything she doesn't want, before (or after) the render:
 
@@ -328,7 +328,7 @@ This avoids re-encoding entirely on the trim pass.
 - **Don't trim a long "silence" without checking amplitude** — that's usually laughter, a thinking pause, or a setup-payoff beat.
 - **Don't `whisper` the entire raw source if a proxy exists.** Run whisper against `audio.wav` extracted from the proxy.
 - **Don't re-encode audio twice.** If you only changed video, use `-c:a copy` to skip an unnecessary AAC pass.
-- **Don't be timid.** Default to `aggressive`. The reference cut style is fast — if the output feels "safe", it's not matching Louise's CapCut pacing.
+- **Don't be timid.** Default to `aggressive`. The reference cut style is fast — if the output feels "safe", it's not matching the reference CapCut pacing.
 - **Don't render from MFA times alone on retake-heavy or noisy footage.** Measured 1–6s drift on the 2026-07-02 DJI run. Ground-truth every keep boundary with isolated windows (Step 2.5) first.
 - **Don't scale a portrait source to 1920:1080.** Probe orientation first; DJI/phone footage is usually 9:16.
 - **Don't trust window-edge word times** from an isolated transcription — a word touching the window boundary is clipped/stretched; re-window before using it as a cut point.
